@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5 36 12v16L20 37.5 4 28V12z' fill='%23f99e1a'/%3E%3Cpath d='m10.5 14 6.5 11.5h2.2L20 23l.8 2.5h2.2L29.5 14h-4.2L20 23.5 14.7 14z' fill='%230b0e12'/%3E%3C/svg%3E">
+  <meta name="description" content="我爱说实话 · 守望先锋陪玩店打手工作台，Reaperlord 的个人主页、价目中心、订单统计与售后记录。">
+  <title>Reaperlord · 打手工作台｜我爱说实话</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      if (localStorage.getItem('woaishuoshihua.booster.auth.v1') === 'Reaperlord') {
+        document.documentElement.classList.add('auth-restored');
+      }
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <!-- SVG icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.25v-6.5h-5.5V21H5a1.5 1.5 0 0 1-1.5-1.5v-9Z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.8" cy="7.8" r="1.25"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 13h2.5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-5Zm16 0h-2.5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1H19a1 1 0 0 0 1-1v-5Z"/><path d="M20 19a3 3 0 0 1-3 2h-2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.8 7.5 9.5 4.4-1.7 7.5-5 7.5-9.5V6L12 3Z"/><path d="M12 7v10"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24"><path d="M9 4h6v5H9zM9 15h6v5H9zM4 9h5v6H4zM15 9h5v6h-5z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.3 4.3L19 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12v4"/><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M16 12h4v4h-4a2 2 0 0 1 0-4Z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 9.5h8M8 14.5h8M12 7v10"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7-8"/><path d="M15 7h5v5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 20h14"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7L12 2Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4m5-4 4-3-4-3m4 3H9"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v.2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/><path d="m4 4 16 16"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5M5 10h14M6 10v7m4-7v7m4-7v7m4-7v7M3 20h18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+
+  <!-- Dedicated booster login screen: shown first unless a valid login is remembered -->
+  <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+    <div class="login-grid" aria-hidden="true"></div>
+    <div class="login-orb login-orb-a" aria-hidden="true"></div>
+    <div class="login-orb login-orb-b" aria-hidden="true"></div>
+    <div class="login-wrap">
+      <div class="login-panel">
+        <a class="brand brand-login" href="#" id="loginBrand" aria-label="我爱说实话 打手工作台">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M20 2.5 36 12v16L20 37.5 4 28V12L20 2.5Z" fill="currentColor"/><path d="m10.5 14 6.5 11.5h2.2L20 23l.8 2.5h2.2L29.5 14h-4.2L20 23.5 14.7 14h-4.2Z" fill="#0b0e12"/></svg>
+          </span>
+          <span class="brand-text"><strong>我爱说实话</strong><small>OVERWATCH BOOSTER</small></span>
+        </a>
+        <div class="login-role"><span class="login-role-icon"><svg><use href="#i-shield"/></svg></span><span>打手身份登录</span><i></i><span>BOOSTER ONLY</span></div>
+        <div class="login-mobile-reveal" id="loginMobileReveal" hidden>
+          <div class="login-mobile-avatar"><img src="assets/avatar-square.jpg" alt="Reaperlord 头像"></div>
+          <div><strong>Reaperlord</strong><span>招牌英杰 · 身份验证通过</span></div>
+          <span class="login-mobile-check"><svg><use href="#i-check"/></svg></span>
+        </div>
+        <h1 id="loginTitle">回到你的<br><em>打手工作台</em></h1>
+        <p class="login-lead">查看个人档案、接单价目、订单与提现信息。请输入正确的打手 ID 和密码完成身份验证。</p>
+        <form id="loginForm" class="login-form" novalidate autocomplete="off">
+          <label class="field-label" for="loginId">打手 ID</label>
+          <div class="field-wrap" id="loginIdField">
+            <span class="field-icon"><svg><use href="#i-shield"/></svg></span>
+            <input id="loginId" name="loginId" type="text" value="" placeholder="请输入打手 ID" autocomplete="username" autocapitalize="off" spellcheck="false">
+            <span class="field-ok" id="loginIdOk" hidden><svg><use href="#i-check"/></svg></span>
+          </div>
+          <label class="field-label" for="loginCode">密码</label>
+          <div class="field-wrap" id="loginCodeField">
+            <span class="field-icon"><svg><use href="#i-lock"/></svg></span>
+            <input id="loginCode" name="loginCode" type="password" value="" placeholder="请输入登录密码" autocomplete="current-password">
+            <button class="password-toggle" id="passwordToggle" type="button" aria-label="显示密码"><svg><use href="#i-eye"/></svg></button>
+          </div>
+          <div class="login-error" id="loginError" role="alert" aria-live="polite"></div>
+          <button class="btn btn-primary btn-login" id="loginSubmit" type="submit" disabled>
+            <span>以打手身份登录</span>
+            <svg><use href="#i-arrow"/></svg>
+          </button>
+        </form>
+        <div class="login-safe"><span><i></i> 打手端专用入口</span><span>登录状态仅保存在当前浏览器</span></div>
+      </div>
+
+      <div class="login-showcase" id="loginShowcase" aria-live="polite" aria-label="打手资料验证后显示">
+        <div class="login-reveal" id="loginReveal" hidden>
+          <div class="login-showcase-frame">
+            <img src="assets/avatar.jpg" alt="Reaperlord 的头像">
+            <div class="login-showcase-shade"></div>
+            <div class="login-showcase-top"><span>BOOSTER PROFILE</span><span>NO. 886</span></div>
+            <div class="login-showcase-bottom">
+              <small>招牌英杰 · 打手</small>
+              <strong>Reaperlord</strong>
+              <div class="login-showcase-stats">
+                <span><b>886</b>累计接单</span>
+                <span><b>99.7%</b>好评率</span>
+                <span><b>2</b>售后次数</span>
+              </div>
+            </div>
+          </div>
+          <div class="login-showcase-strip"><span>重装</span><i></i><span>输出</span><i></i><span>支援</span><b>55＋66模式均可接</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main booster workspace -->
+  <div id="app" class="app-shell" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="打手工作台导航">
+      <div class="sidebar-head">
+        <button class="brand" type="button" data-scroll="profile" aria-label="回到个人主页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M20 2.5 36 12v16L20 37.5 4 28V12L20 2.5Z" fill="currentColor"/><path d="m10.5 14 6.5 11.5h2.2L20 23l.8 2.5h2.2L29.5 14h-4.2L20 23.5 14.7 14h-4.2Z" fill="#0b0e12"/></svg>
+          </span>
+          <span class="brand-text"><strong>我爱说实话</strong><small>OVERWATCH DUO</small></span>
+        </button>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="关闭菜单"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="sidebar-label">打手工作台</div>
+      <nav class="side-nav" aria-label="主页分区">
+        <button class="nav-item is-active" type="button" data-target="profile">
+          <span class="nav-icon"><svg><use href="#i-home"/></svg></span>
+          <span class="nav-copy"><strong>个人主页</strong><small>PROFILE</small></span>
+          <span class="nav-marker"></span>
+        </button>
+        <button class="nav-item" type="button" data-target="pricing">
+          <span class="nav-icon"><svg><use href="#i-tag"/></svg></span>
+          <span class="nav-copy"><strong>价目中心</strong><small>PRICING</small></span>
+          <span class="nav-count" id="navPriceCount">30</span>
+          <span class="nav-marker"></span>
+        </button>
+        <button class="nav-item" type="button" data-target="orders">
+          <span class="nav-icon"><svg><use href="#i-chart"/></svg></span>
+          <span class="nav-copy"><strong>订单统计</strong><small>ORDERS</small></span>
+          <span class="nav-count">886</span>
+          <span class="nav-marker"></span>
+        </button>
+        <button class="nav-item" type="button" data-target="aftersales">
+          <span class="nav-icon"><svg><use href="#i-headset"/></svg></span>
+          <span class="nav-copy"><strong>售后记录</strong><small>AFTER-SALES</small></span>
+          <span class="nav-count nav-count-alert">2</span>
+          <span class="nav-marker"></span>
+        </button>
+        <button class="nav-item" type="button" data-target="withdraw">
+          <span class="nav-icon"><svg><use href="#i-wallet"/></svg></span>
+          <span class="nav-copy"><strong>提现</strong><small>WITHDRAW</small></span>
+          <span class="nav-count">¥0</span>
+          <span class="nav-marker"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">
+          <span class="online-caption"><i></i> 打手端已登录</span>
+          <span class="mini-verified"><svg><use href="#i-check"/></svg></span>
+        </div>
+        <div class="sidebar-account">
+          <div class="avatar-mini">
+            <img src="assets/avatar-square.jpg" alt="Reaperlord">
+            <span class="status-dot is-offline" title="离线"></span>
+          </div>
+          <div class="sidebar-account-copy">
+            <strong>Reaperlord</strong>
+            <span>招牌英杰 · 离线</span>
+          </div>
+        </div>
+        <button class="sidebar-switch" id="sidebarAccountBtn" type="button">
+          <span>切换账号 / 登录信息</span>
+          <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <div class="sidebar-foot"><span>BOOSTER CONSOLE</span><span>v1.0</span></div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="打开菜单"><svg><use href="#i-menu"/></svg></button>
+          <div class="page-context">
+            <div class="topbar-kicker"><span>BOOSTER CONSOLE</span><i></i><span>打手工作台</span></div>
+            <h1 id="pageTitle">个人主页</h1>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="top-status" title="当前接单状态：离线">
+            <span class="status-orbit"><i></i></span>
+            <span><small>接单状态</small><strong>离线</strong></span>
+          </div>
+          <button class="account-chip" id="accountChip" type="button" aria-label="查看当前打手账号">
+            <img src="assets/avatar-square.jpg" alt="">
+            <span><small>当前身份</small><strong>打手 · Reaperlord</strong></span>
+            <svg><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- PROFILE -->
+        <section id="profile" class="section profile-section" data-section="profile">
+          <article class="profile-hero">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-copy">
+              <div class="hero-eyebrow"><span class="eyebrow-line"></span><span>BOOSTER PROFILE</span><span class="eyebrow-cn">打手档案</span></div>
+              <div class="hero-name-row">
+                <h2>Reaperlord</h2>
+                <span class="rank-badge"><svg><use href="#i-star"/></svg><span>招牌英杰</span></span>
+              </div>
+              <div class="hero-subline">
+                <span class="presence is-offline"><i></i>离线</span>
+                <span class="sub-dot"></span>
+                <span>守望先锋陪玩打手</span>
+              </div>
+
+              <div class="roles-row" aria-label="可接位置：重装、输出、支援（55＋66模式均可接）">
+                <span class="roles-label">可接位置</span>
+                <div class="role-pills">
+                  <span class="role-pill"><span class="role-ico role-tank"><svg><use href="#i-shield"/></svg></span>重装</span>
+                  <span class="role-pill"><span class="role-ico role-dps"><svg><use href="#i-crosshair"/></svg></span>输出</span>
+                  <span class="role-pill"><span class="role-ico role-support"><svg><use href="#i-support"/></svg></span>支援</span>
+                </div>
+                <span class="role-note" title="可接位置备注">（55＋66模式均可接）</span>
+              </div>
+
+              <div class="hero-bio" aria-label="打手简介">
+                <span class="bio-label"><svg><use href="#i-spark"/></svg>打手简介</span>
+                <span class="bio-divider"></span>
+                <strong>国服三位置百强 · nexon韩服英杰支援 · 多赛季三位置留榜</strong>
+              </div>
+
+              <div class="id-grid">
+                <button class="id-card" type="button" data-copy="Reaperlord#5113" aria-label="复制国服 ID Reaperlord#5113">
+                  <span class="id-region"><i class="region-cn">CN</i><span>国服 ID</span></span>
+                  <strong>Reaperlord#5113</strong>
+                  <span class="copy-ico"><svg><use href="#i-copy"/></svg><span>复制</span></span>
+                </button>
+                <button class="id-card" type="button" data-copy="韩国棒子再叫撕冯#8196" aria-label="复制亚服 ID 韩国棒子再叫撕冯#8196">
+                  <span class="id-region"><i class="region-kr">KR</i><span>亚服 ID</span></span>
+                  <strong>韩国棒子再叫撕冯#8196</strong>
+                  <span class="copy-ico"><svg><use href="#i-copy"/></svg><span>复制</span></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-photo" aria-label="Reaperlord 使用本人照片作为头像">
+              <img src="assets/avatar.jpg" alt="Reaperlord 的照片头像">
+              <div class="hero-photo-shade"></div>
+              <div class="hero-photo-noise"></div>
+              <div class="photo-side-label"><span>REAPERLORD</span><i></i><span>OW // 5113</span></div>
+              <div class="photo-stat-float">
+                <small>招牌英杰</small>
+                <strong>REAPERLORD</strong>
+              </div>
+            </div>
+            <div class="hero-slash hero-slash-1" aria-hidden="true"></div>
+            <div class="hero-slash hero-slash-2" aria-hidden="true"></div>
+          </article>
+
+          <div class="stats-grid" aria-label="打手核心数据">
+            <article class="stat-card stat-orders">
+              <div class="stat-top"><span class="stat-icon"><svg><use href="#i-chart"/></svg></span><span class="stat-label">累计接单</span></div>
+              <div class="stat-value"><span class="stat-prefix">共</span><strong>886</strong><span class="stat-unit">单</span></div>
+              <div class="stat-foot">三大分区同步累计</div>
+              <div class="stat-deco" aria-hidden="true">886</div>
+            </article>
+            <article class="stat-card stat-rating">
+              <div class="stat-top"><span class="stat-icon"><svg><use href="#i-star"/></svg></span><span class="stat-label">好评率</span></div>
+              <div class="stat-value"><strong>99.7</strong><span class="stat-unit">%</span></div>
+              <div class="stat-foot"><span class="mini-bar"><i style="width:99.7%"></i></span>口碑稳定</div>
+            </article>
+            <article class="stat-card stat-after">
+              <div class="stat-top"><span class="stat-icon"><svg><use href="#i-headset"/></svg></span><span class="stat-label">售后次数</span></div>
+              <div class="stat-value"><strong>2</strong><span class="stat-unit">次</span></div>
+              <div class="stat-foot"><span class="dot-alert"></span>均在陪玩大师档位</div>
+            </article>
+            <article class="stat-card stat-wallet">
+              <div class="stat-top"><span class="stat-icon"><svg><use href="#i-wallet"/></svg></span><span class="stat-label">钱包余额</span></div>
+              <div class="stat-value"><span class="stat-currency">¥</span><strong>0</strong></div>
+              <div class="stat-foot">当前可用余额</div>
+            </article>
+            <article class="stat-card stat-earned">
+              <div class="stat-top"><span class="stat-icon"><svg><use href="#i-trend"/></svg></span><span class="stat-label">累计赚米</span></div>
+              <div class="stat-value"><span class="stat-currency">¥</span><strong>283,505</strong></div>
+              <div class="stat-foot">历史累计收入</div>
+              <div class="stat-accent" aria-hidden="true"></div>
+            </article>
+            <article class="stat-card stat-withdrawn">
+              <div class="stat-top"><span class="stat-icon"><svg><use href="#i-download"/></svg></span><span class="stat-label">累计提现</span></div>
+              <div class="stat-value"><span class="stat-currency">¥</span><strong>283,015</strong></div>
+              <div class="stat-foot">历史累计提现</div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing" class="section content-section" data-section="pricing">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker"><span>PRICE CENTER</span><i></i><span>价目中心</span></div>
+              <h2>接单价目与档位统计</h2>
+            </div>
+            <label class="filter-switch" for="onlyAfterSales">
+              <input id="onlyAfterSales" type="checkbox">
+              <span class="switch-ui"></span>
+              <span class="filter-copy">仅看有售后 <b>2</b></span>
+            </label>
+          </div>
+
+          <div class="region-overview" id="regionOverview" aria-label="三个分区概览"></div>
+
+          <div class="pricing-shell">
+            <div class="pricing-tabs" role="tablist" aria-label="价目分区">
+              <button class="pricing-tab is-active" id="tab-companion" type="button" role="tab" aria-selected="true" aria-controls="pricingContent" data-tab="companion">
+                <span class="tab-index">01</span>
+                <span class="tab-copy"><strong>陪玩</strong><small>DUO PLAY · 每小时</small></span>
+                <span class="tab-total"><b>516</b><small>常规单</small></span>
+              </button>
+              <button class="pricing-tab" id="tab-placement" type="button" role="tab" aria-selected="false" aria-controls="pricingContent" data-tab="placement" tabindex="-1">
+                <span class="tab-index">02</span>
+                <span class="tab-copy"><strong>定级赛</strong><small>PLACEMENT · 10把</small></span>
+                <span class="tab-total"><b>92</b><small>常规单</small></span>
+              </button>
+              <button class="pricing-tab" id="tab-competitive" type="button" role="tab" aria-selected="false" aria-controls="pricingContent" data-tab="competitive" tabindex="-1">
+                <span class="tab-index">03</span>
+                <span class="tab-copy"><strong>竞逐</strong><small>DRIVE · 竞技点</small></span>
+                <span class="tab-total"><b>277</b><small>常规单</small></span>
+              </button>
+              <div class="tab-glider" id="tabGlider" aria-hidden="true"></div>
+            </div>
+
+            <div class="rule-banner" id="ruleBanner" aria-live="polite"></div>
+            <div class="pricing-content" id="pricingContent" role="tabpanel" aria-labelledby="tab-companion"></div>
+          </div>
+        </section>
+
+        <!-- ORDERS -->
+        <section id="orders" class="section content-section" data-section="orders">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker"><span>ORDER ANALYTICS</span><i></i><span>订单统计</span></div>
+              <h2>886 单，每一单都有迹可循</h2>
+              <p>按陪玩、定级赛、竞逐与三区合计的英杰定制服务拆分统计。</p>
+            </div>
+            <div class="heading-seal"><svg><use href="#i-spark"/></svg><span>数据已核对</span></div>
+          </div>
+
+          <div class="orders-layout">
+            <article class="panel chart-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">ORDER MIX</span><h3>接单结构</h3></div>
+                <span class="panel-meta">合计 886 单</span>
+              </div>
+              <div class="chart-body">
+                <div class="donut-wrap">
+                  <div class="donut" id="orderDonut" role="img" aria-label="订单结构环形图：陪玩 516 单，定级赛 92 单，竞逐 277 单，英杰定制 1 单">
+                    <div class="donut-center"><strong>886</strong><span>累计接单</span></div>
+                  </div>
+                </div>
+                <div class="legend" id="orderLegend"></div>
+              </div>
+            </article>
+
+            <article class="panel ranking-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">TOP SELLERS</span><h3>热单排行 TOP 5</h3></div>
+                <span class="panel-meta">按累计单量</span>
+              </div>
+              <ol class="top-list" id="topList"></ol>
+              <div class="ranking-note"><svg><use href="#i-info"/></svg>排行只统计常规档位，英杰定制三区合计 1 单未参与排名。</div>
+            </article>
+          </div>
+
+          <div class="order-highlights" id="orderHighlights"></div>
+        </section>
+
+        <!-- AFTER-SALES -->
+        <section id="aftersales" class="section content-section" data-section="aftersales">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker"><span>AFTER-SALES LOG</span><i></i><span>售后记录</span></div>
+              <h2>售后透明，只有这两笔</h2>
+              <p>累计 886 单中出现 2 次售后。</p>
+            </div>
+            <div class="after-total"><strong>2</strong><span>累计售后<small>/ 886 单</small></span></div>
+          </div>
+
+          <div class="after-layout">
+            <div class="after-records" id="afterRecords"></div>
+            <aside class="after-zero-panel">
+              <div class="zero-orbit" aria-hidden="true"><span>0</span></div>
+              <span class="panel-kicker">ZERO AFTER-SALES</span>
+              <h3>其余档位<br>售后均为 0 次</h3>
+              <p>包括三个分区的「英杰定制私聊客服」服务，以及全部快速、下三段、白金、翡翠、钻石、宗师和竞逐档位。</p>
+              <div class="zero-check"><svg><use href="#i-check"/></svg><span>各档位卡片内已逐项标注售后次数</span></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- WITHDRAW -->
+        <section id="withdraw" class="section content-section" data-section="withdraw">
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker"><span>WITHDRAW CENTER</span><i></i><span>提现</span></div>
+              <h2>余额提现</h2>
+              <p>仅支持提现至已绑定的本人银行卡，当前已绑定一张中国工商银行储蓄卡。</p>
+            </div>
+            <div class="withdraw-head-balance"><span>钱包余额</span><strong>¥0</strong></div>
+          </div>
+
+          <div class="withdraw-layout">
+            <article class="panel withdraw-form-panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">WITHDRAWAL</span><h3>申请提现</h3></div>
+                <span class="panel-meta">仅支持银行卡</span>
+              </div>
+
+              <div class="withdraw-stat-row">
+                <div class="withdraw-stat">
+                  <span class="withdraw-stat-icon"><svg><use href="#i-wallet"/></svg></span>
+                  <div><small>钱包余额</small><strong>¥0</strong><span>当前可提现余额</span></div>
+                </div>
+                <div class="withdraw-stat is-total">
+                  <span class="withdraw-stat-icon"><svg><use href="#i-download"/></svg></span>
+                  <div><small>累计提现</small><strong>¥283,015</strong><span>历史累计提现金额</span></div>
+                </div>
+              </div>
+
+              <form id="withdrawForm" class="withdraw-form" novalidate>
+                <label class="withdraw-label" for="withdrawAmount">提现金额</label>
+                <div class="withdraw-amount-wrap" id="withdrawAmountWrap">
+                  <span class="withdraw-yen">¥</span>
+                  <input id="withdrawAmount" name="withdrawAmount" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="withdrawHint">
+                  <button id="withdrawAll" type="button">全部提现</button>
+                </div>
+                <div class="withdraw-hint" id="withdrawHint"><svg><use href="#i-info"/></svg><span>当前钱包余额为 ¥0，暂无可提现金额。</span></div>
+
+                <div class="withdraw-destination">
+                  <span class="withdraw-bank-icon"><svg><use href="#i-bank"/></svg></span>
+                  <div><small>到账银行卡</small><strong>中国工商银行 · 6215****6994</strong></div>
+                  <span class="bound-tag"><svg><use href="#i-check"/></svg>已绑定</span>
+                </div>
+
+                <button class="btn btn-primary withdraw-submit" id="withdrawSubmit" type="submit" disabled><span>确认提现</span><svg><use href="#i-arrow"/></svg></button>
+              </form>
+            </article>
+
+            <div class="withdraw-side">
+              <article class="bank-card" aria-label="已绑定银行卡：中国工商银行 6215****6994">
+                <div class="bank-card-top">
+                  <span class="bank-logo">工</span>
+                  <div><strong>中国工商银行</strong><small>INDUSTRIAL AND COMMERCIAL BANK OF CHINA</small></div>
+                  <span class="bank-type">储蓄卡</span>
+                </div>
+                <div class="bank-chip" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="bank-number">6215****6994</div>
+                <div class="bank-card-bottom">
+                  <span class="bank-bound"><svg><use href="#i-check"/></svg>已绑定</span>
+                </div>
+              </article>
+
+              <article class="panel withdraw-record-panel">
+                <div class="panel-head"><div><span class="panel-kicker">WITHDRAW LOG</span><h3>提现记录</h3></div><span class="panel-meta">仅展示新申请</span></div>
+                <div class="withdraw-empty">
+                  <span><svg><use href="#i-wallet"/></svg></span>
+                  <div><strong>暂无待处理提现申请</strong><p>当前余额为 ¥0，提现申请提交后会显示在这里。</p></div>
+                </div>
+                <div class="withdraw-total-line"><span>历史累计提现</span><strong>¥283,015</strong></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <span>我爱说实话 · 守望先锋陪玩店</span>
+          <span class="footer-dot"></span>
+          <span>打手工作台 · Reaperlord</span>
+          <span class="footer-spacer"></span>
+          <span>累计接单 886 · 英杰定制三区合计 1 单</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Account / login info modal -->
+  <div id="accountModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="document">
+      <button class="icon-btn modal-close" type="button" data-close-modal aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      <div class="modal-role"><svg><use href="#i-shield"/></svg><span>打手身份已验证</span></div>
+      <h2 id="modalTitle">当前登录账号</h2>
+      <div class="modal-profile">
+        <div class="modal-avatar"><img src="assets/avatar-square.jpg" alt="Reaperlord"><span class="status-dot is-offline"></span></div>
+        <div><strong>Reaperlord</strong><span>招牌英杰 · 离线</span></div>
+        <span class="rank-seal">打手</span>
+      </div>
+      <dl class="modal-info">
+        <div><dt>登录身份</dt><dd>打手端 / BOOSTER</dd></div>
+        <div><dt>打手 ID</dt><dd>Reaperlord</dd></div>
+        <div><dt>国服 ID</dt><dd>Reaperlord#5113</dd></div>
+        <div><dt>亚服 ID</dt><dd>韩国棒子再叫撕冯#8196</dd></div>
+      </dl>
+      <button class="btn btn-primary btn-relogin" id="reloginBtn" type="button"><span>以打手身份重新进入</span><svg><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-ghost" id="logoutBtn" type="button"><svg><use href="#i-logout"/></svg><span>退出当前账号</span></button>
+      <p class="modal-hint">登录状态仅保存在当前浏览器；点击退出后立即清除。</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg><use href="#i-check"/></svg></span>
+    <span id="toastText">已复制</span>
+  </div>
+
+  <noscript><div class="noscript">请启用 JavaScript 以查看价目与订单统计。</div></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
